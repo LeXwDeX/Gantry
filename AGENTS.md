@@ -126,7 +126,7 @@ npm run build --prefix apps/desktop
 - **自建 CI**：容器内从干净检出跑完"常用命令"全套门槛（Rust 门槛含 MSRV、xtask 漂移检查、mock-api 与桌面前端）。PR 合并依据是自建 CI 全绿，不是开发机本机结果。不做 Windows / macOS 构建。
 - **GitHub Runner**：只作发布前终检，不承担日常开发反馈。
 
-具体流水线以仓库内的流水线配置文件为准。
+具体门槛以仓库内 `ci/`（`Dockerfile` 与 `run.sh`）为准；仓库不再保留托管流水线配置。
 
 环境细节与操作规则见用户全局提示词与不追踪的 local/ 文件（如根目录的 `hosts.local.md`，已被 `.gitignore` 忽略）；本仓库公开，不写主机地址、IP、账号。
 
