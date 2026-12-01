@@ -1,7 +1,7 @@
 # ============================================================================
 # CI（Azure Pipelines）
 # ----------------------------------------------------------------------------
-# 触发：push 到 main、目标为 main 的 PR、手动运行。
+# 触发：push 到 main、手动运行（PR 不自动触发）。
 # 作业：Rust（三平台 fmt/clippy/test）、Rust 1.85（MSRV）、契约与 Mock API、
 #       前端检查。由原 .github/workflows/m0.yml 迁移而来（#375）。
 # 机器：默认 Microsoft-hosted（2 核）；heavyPool=managed 把 Linux 上的 Rust
@@ -17,12 +17,8 @@ trigger:
     include:
       - main
 
-pr:
-  autoCancel: true
-  drafts: true
-  branches:
-    include:
-      - main
+# PR 不自动触发 CI；收尾时在 Azure Pipelines 上对 PR 分支手动运行一次。
+pr: none
 
 parameters:
   - name: heavyPool
